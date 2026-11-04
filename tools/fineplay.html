@@ -1348,6 +1348,11 @@
             </div>
 
             <div class="input-group">
+                <label for="reset-store-name">店舗名</label>
+                <input type="text" id="reset-store-name" placeholder="例: ○○店" style="font-size:16px;" oninput="app.saveDataAndHistory()">
+            </div>
+
+            <div class="input-group">
                 <label>本日の稼働メモ（台の挙動、ネカセなど）</label>
                 <textarea id="reset-memo" rows="4" oninput="app.saveDataAndHistory()"
                     style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:16px; font-family:var(--font-main); box-sizing:border-box;"></textarea>
@@ -2282,8 +2287,8 @@
                 const borderCash = (avgOutJade > 0 && estProbDenom > 0 && s.exch > 0) ? (1000 * estProbDenom / (avgOutJade * s.exch)) : 0;
                 document.getElementById('res-border').innerHTML = `
                     <div style="display: flex; justify-content: center; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
-                        <div class="box-info">持ち玉<br><span style="font-family:var(--font-eng);">${borderHold.toFixed(1)}<span style="font-size:12px; font-weight:normal; font-family:var(--font-main);"> 回転</span></span></div>
                         <div class="box-info">現金<br><span style="font-family:var(--font-eng);">${borderCash.toFixed(1)}<span style="font-size:12px; font-weight:normal; font-family:var(--font-main);"> 回転</span></span></div>
+                        <div class="box-info">持ち玉<br><span style="font-family:var(--font-eng);">${borderHold.toFixed(1)}<span style="font-size:12px; font-weight:normal; font-family:var(--font-main);"> 回転</span></span></div>
                     </div>
                 `;
 
@@ -2734,6 +2739,7 @@
                 document.getElementById('memo-before').value = "";
                 document.getElementById('memo-during').value = "";
                 document.getElementById('reset-daiban').value = "";
+                document.getElementById('reset-store-name').value = "";
                 document.getElementById('reset-memo').value = "";
 
                 this.saveDataAndHistory();
@@ -2749,6 +2755,7 @@
                 const daibanText = daiban || "";
                 let masterDataText = "========================================\n" +
                     ` ファインプレー 台番: ${daibanText}\n` +
+                    ` 店舗名: ${document.getElementById('reset-store-name').value || ""}\n` +
                     "========================================\n\n";
 
                 masterDataText += "【稼働前メモ】\n" + (document.getElementById('memo-before').value || "（入力なし）") + "\n\n";
@@ -2918,6 +2925,7 @@
                     memoBefore: document.getElementById('memo-before').value,
                     memoDuring: document.getElementById('memo-during').value,
                     resetDaiban: document.getElementById('reset-daiban') ? document.getElementById('reset-daiban').value : "",
+                    resetStoreName: document.getElementById('reset-store-name') ? document.getElementById('reset-store-name').value : "",
                     resetMemo: document.getElementById('reset-memo') ? document.getElementById('reset-memo').value : "",
                     currentInputs: {
                         hold: document.getElementById('log-hold').value,
@@ -2961,6 +2969,7 @@
                     if (saved.memoBefore !== undefined) document.getElementById('memo-before').value = saved.memoBefore;
                     if (saved.memoDuring !== undefined) document.getElementById('memo-during').value = saved.memoDuring;
                     if (document.getElementById('reset-daiban')) document.getElementById('reset-daiban').value = saved.resetDaiban || "";
+                    if (document.getElementById('reset-store-name')) document.getElementById('reset-store-name').value = saved.resetStoreName || "";
                     if (document.getElementById('reset-memo')) document.getElementById('reset-memo').value = saved.resetMemo || "";
                     if (saved.currentInputs) {
                         const ci = saved.currentInputs;

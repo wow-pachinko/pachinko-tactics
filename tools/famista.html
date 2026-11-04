@@ -1356,6 +1356,11 @@
             </div>
 
             <div class="input-group">
+                <label for="reset-store-name">店舗名</label>
+                <input type="text" id="reset-store-name" placeholder="例: ○○店" style="font-size:16px;" oninput="app.saveDataAndHistory()">
+            </div>
+
+            <div class="input-group">
                 <label>本日の稼働メモ（台の挙動、ネカセなど）</label>
                 <textarea id="reset-memo" rows="4" oninput="app.saveDataAndHistory()"
                     style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:16px; font-family:var(--font-main); box-sizing:border-box;"></textarea>
@@ -2981,6 +2986,7 @@
                     memoBefore: document.getElementById('memo-before').value,
                     memoDuring: document.getElementById('memo-during').value,
                     resetDaiban: document.getElementById('reset-daiban') ? document.getElementById('reset-daiban').value : "",
+                    resetStoreName: document.getElementById('reset-store-name') ? document.getElementById('reset-store-name').value : "",
                     resetMemo: document.getElementById('reset-memo') ? document.getElementById('reset-memo').value : ""
                 };
                 localStorage.setItem('pachitaku_v6_data_v2', JSON.stringify(saveObj));
@@ -3041,6 +3047,7 @@
                     if (saved.memoBefore !== undefined) document.getElementById('memo-before').value = saved.memoBefore;
                     if (saved.memoDuring !== undefined) document.getElementById('memo-during').value = saved.memoDuring;
                     if (document.getElementById('reset-daiban')) document.getElementById('reset-daiban').value = saved.resetDaiban || "";
+                    if (document.getElementById('reset-store-name')) document.getElementById('reset-store-name').value = saved.resetStoreName || "";
                     if (document.getElementById('reset-memo')) document.getElementById('reset-memo').value = saved.resetMemo || "";
                 }
                 this.updateLogHistoryView();
@@ -3053,6 +3060,7 @@
                 const daibanText = daiban || "";
                 let masterDataText = "========================================\n" +
                     ` ファミスタ 台番: ${daibanText}\n` +
+                    ` 店舗名: ${document.getElementById('reset-store-name').value || ""}\n` +
                     "========================================\n\n";
 
                 masterDataText += "【稼働前メモ】\n";
@@ -3217,7 +3225,7 @@
 
                 // 台番、メモ、実戦ログ入力欄もリセット
                 const clearIds = [
-                    'reset-daiban', 'reset-memo', 'memo-before', 'memo-during',
+                    'reset-daiban', 'reset-store-name', 'reset-memo', 'memo-before', 'memo-during',
                     'log-hold', 'log-remain', 'log-replay', 'log-invest', 'log-trigger', 'log-round'
                 ];
                 clearIds.forEach(id => {

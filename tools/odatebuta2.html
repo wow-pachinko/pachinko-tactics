@@ -13,9 +13,25 @@
     </script>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PACHINKO TACTICS - ポチっと一発! おだてブタ2攻略ツール</title>
-    <link rel="canonical" href="https://pachinko-tactics.com/tools/odatebuta2.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pポチっと一発! おだてブタ2 期待値計算・攻略ツール【完全無料】｜PACHINKO TACTICS</title>
+    <meta name="description" content="Pポチっと一発! おだてブタ2の完全無料攻略ツール。数値入力でボーダーや期待値などの詳細数値を自動算出。実戦ログと区間分析機能で、累計(平均値)と区間(中央値)を見比べながら台の実力判別をサポートします。">
+    <link rel="canonical" href="https://pachinko-tactics.com/tools/odatebuta2">
+    <!-- OGP Tags -->
+    <meta property="og:title" content="Pポチっと一発! おだてブタ2 期待値計算・攻略ツール【完全無料】｜PACHINKO TACTICS">
+    <meta property="og:description" content="Pポチっと一発! おだてブタ2の完全無料攻略ツール。数値入力でボーダーや期待値などの詳細数値を自動算出。実戦ログと区間分析機能で、累計(平均値)と区間(中央値)を見比べながら台の実力判別をサポートします。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pachinko-tactics.com/tools/odatebuta2">
+    <meta property="og:image" content="https://images.pachinko-tactics.com/odatebuta2.tool.jpg">
+    <meta property="og:site_name" content="PACHINKO TACTICS">
+    <meta property="og:locale" content="ja_JP">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@wow_pachi_122">
+    <meta name="twitter:title" content="Pポチっと一発! おだてブタ2 期待値計算・攻略ツール【完全無料】｜PACHINKO TACTICS">
+    <meta name="twitter:description" content="Pポチっと一発! おだてブタ2の完全無料攻略ツール。数値入力でボーダーや期待値などの詳細数値を自動算出。実戦ログと区間分析機能で、累計(平均値)と区間(中央値)を見比べながら台の実力判別をサポートします。">
+    <meta name="twitter:image" content="https://images.pachinko-tactics.com/odatebuta2.tool.jpg">
     <link rel="icon" href="../favicon.png">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
@@ -636,7 +652,371 @@
             color: #8e44ad;
             width: 40%;
         }
+
+        .howto-btn {
+            position: absolute;
+            top: 10px;
+            right: 110px;
+            z-index: 20;
+            background: #3498db;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-main);
+            font-size: 0.7rem;
+            opacity: 0.9;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .howto-btn:hover {
+            background: #2980b9;
+            opacity: 1;
+        }
+
+        /* SEO Lead Text Styles */
+        .seo-lead-text {
+            background-color: rgba(33, 140, 116, 0.05);
+            border-left: 4px solid #218c74;
+            padding: 12px 15px;
+            margin: 15px 15px 5px 15px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-sub);
+            border-radius: 2px;
+            text-align: left;
+        }
+
+        /* Real Data Button Styles */
+        .btn-real-data {
+            background: #218c74;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 95%;
+            max-width: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px auto 30px auto;
+            font-family: var(--font-main);
+            font-size: 16px;
+            transition: background 0.2s;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-real-data:hover {
+            background: #2bcbba;
+        }
+
+        /* Active overlay for modal */
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        /* Tooltip styles for table headers */
+        .tooltip-header {
+            position: relative;
+            cursor: help;
+            color: #227093 !important;
+            border-bottom: 1px dotted #227093 !important;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 220px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1010;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            font-weight: normal;
+            white-space: normal;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            line-height: 1.4;
+        }
+
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+
+        .tooltip-header:hover .tooltip-text,
+        .tooltip-header.active .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Sticky Table Header for Real Data Table */
+        .real-data-container {
+            overflow-x: auto;
+            max-height: 280px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .real-data-container thead th {
+            position: sticky;
+            top: 0;
+            background: #f1f3f5;
+            z-index: 20;
+            box-shadow: inset 0 -1px 0 var(--border-color);
+        }
+
+        .sort-arrows {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            margin-left: 6px;
+            line-height: 0.8;
+        }
+
+        .sort-asc, .sort-desc {
+            cursor: pointer;
+            font-size: 9px;
+            color: #ccc;
+            transition: color 0.2s;
+            padding: 1px 2px;
+        }
+
+        .sort-asc:hover, .sort-desc:hover {
+            color: #227093;
+        }
+
+        /* アコーディオンの全体スタイル */
+        .specs-accordion {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: #fafafa;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-color: var(--accent-secondary);
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 12px 15px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-main);
+            outline: none;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: rgba(34, 112, 147, 0.03);
+        }
+
+        .header-value {
+            font-family: var(--font-eng);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-value.val-sp {
+            color: #d63031;
+        }
+
+        .header-value.val-nm {
+            color: #0984e3;
+        }
+
+        .header-value.val-hr {
+            color: #d35400;
+        }
+
+        .accordion-arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            color: var(--text-sub);
+            font-size: 10px;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            background: #fff;
+            border-top: 1px solid transparent;
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 200px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .accordion-item.open .accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .details-table {
+            width: 100%;
+            margin-top: 0 !important;
+            border: none !important;
+            font-size: 14px;
+        }
+
+        .details-table th, .details-table td {
+            border: none !important;
+            border-bottom: 1px solid #eee !important;
+            padding: 8px 15px !important;
+            text-align: left;
+        }
+
+        .details-table th {
+            background: rgba(0, 0, 0, 0.01) !important;
+            color: var(--text-sub) !important;
+            font-weight: bold !important;
+            width: 60% !important;
+        }
+
+        .details-table td {
+            font-family: var(--font-eng);
+            font-weight: bold;
+            width: 40% !important;
+        }
+
+        .details-table tr:last-child th, .details-table tr:last-child td {
+            border-bottom: none !important;
+        }
+
+        /* メインリード文アコーディオン用スタイル */
+        .main-lead-accordion {
+            background-color: rgba(33, 140, 116, 0.03);
+            border: 1px solid rgba(33, 140, 116, 0.15);
+            border-left: 4px solid #218c74;
+            margin: 15px 15px 5px 15px;
+            border-radius: 2px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .main-lead-header {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            outline: none;
+            font-family: var(--font-main);
+        }
+
+        .main-lead-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #218c74;
+        }
+
+        .main-lead-arrow {
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        .main-lead-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .main-lead-accordion.open .main-lead-content {
+            max-height: 150px;
+        }
+
+        .main-lead-body {
+            margin: 0;
+            padding: 0 15px 12px 15px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-sub);
+            white-space: normal;
+        }
     </style>
+    <!-- 構造化データ (JSON-LD) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://pachinko-tactics.com/tools/odatebuta2#app",
+      "name": "おだてブタ2 期待値計算・攻略ツール",
+      "url": "https://pachinko-tactics.com/tools/odatebuta2",
+      "description": "Pポチっと一発! おだてブタ2の完全無料攻略ツール。数値入力でボーダーや期待値などの詳細数値を自動算出。",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "image": "https://images.pachinko-tactics.com/odatebuta2.tool.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "author": { "@type": "Person", "name": "ワオ" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PACHINKO TACTICS",
+        "logo": { "@type": "ImageObject", "url": "https://pachinko-tactics.com/twitter_icon_themeE.png" }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pachinko-tactics.com/tools/odatebuta2#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "TOP", "item": "https://pachinko-tactics.com/" },
+        { "@type": "ListItem", "position": 2, "name": "攻略ツール", "item": "https://pachinko-tactics.com/tools" },
+        { "@type": "ListItem", "position": 3, "name": "おだてブタ2攻略ツール", "item": "https://pachinko-tactics.com/tools/odatebuta2" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
@@ -650,7 +1030,8 @@
     </svg>
 
     <header class="blackboard-header">
-        <a href="../index.html" class="back-to-top">⇐ TOPへ戻る</a>
+        <a href="/" class="back-to-top">⇐ TOPへ戻る</a>
+        <a href="/tools/how-to-use.odatebuta2" class="howto-btn">❓ 使い方</a>
         <button class="strategy-btn" onclick="alert('カミングスーン！')">💡 攻略考察</button>
 
         <div class="header-center chalk-effect">
@@ -663,6 +1044,18 @@
     </header>
 
     <div class="container">
+        <!-- SEOリード文エリア（アコーディオン化） -->
+        <div class="main-lead-accordion">
+            <button class="main-lead-header" onclick="app.toggleMainLead()">
+                <span class="main-lead-title">【本ツールの概要】</span>
+                <span class="main-lead-arrow">▼ 開く</span>
+            </button>
+            <div class="main-lead-content">
+                <p class="main-lead-body">
+                    本ツールは「Pポチっと一発! おだてブタ2」専用の期待値計算ならびに攻略ツールです。稼働データを入力していくことで、期待値やボーダーラインだけでなく、実戦ログと区間分析を使って台の実力判別に役立つ詳細な数値をリアルタイムに自動算出します。
+                </p>
+            </div>
+        </div>
         <div class="tabs">
             <div class="tab tab-group-blue active" onclick="app.showTab('log')">実戦ログ</div>
             <div class="tab tab-group-blue" onclick="app.showTab('input')">数値入力</div>
@@ -940,7 +1333,7 @@
             <div class="input-group">
                 <label>この区間のメモ・コメント（空でもOK）</label>
                 <textarea id="interval-save-memo" rows="4"
-                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:14px; font-family:var(--font-main); box-sizing:border-box;"></textarea>
+                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:16px; font-family:var(--font-main); box-sizing:border-box;"></textarea>
             </div>
 
             <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
@@ -966,9 +1359,14 @@
             </div>
 
             <div class="input-group">
+                <label for="reset-store-name">店舗名</label>
+                <input type="text" id="reset-store-name" placeholder="例: ○○店" style="font-size:16px;" oninput="app.saveDataAndHistory()">
+            </div>
+
+            <div class="input-group">
                 <label>本日の稼働メモ（台の挙動、ネカセなど）</label>
                 <textarea id="reset-memo" rows="4" oninput="app.saveDataAndHistory()"
-                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:14px; font-family:var(--font-main); box-sizing:border-box;"></textarea>
+                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:16px; font-family:var(--font-main); box-sizing:border-box;"></textarea>
             </div>
 
             <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
@@ -1006,14 +1404,14 @@
             <div class="input-group">
                 <label>【稼働前メモ】</label>
                 <textarea id="memo-before" rows="5"
-                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:14px; font-family:var(--font-main); box-sizing:border-box;"
+                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:16px; font-family:var(--font-main); box-sizing:border-box;"
                     placeholder="稼働前の状況や狙い台の根拠など" oninput="app.saveMemo()"></textarea>
             </div>
 
             <div class="input-group" style="margin-top: 20px;">
                 <label>【稼働中メモ】</label>
                 <textarea id="memo-during" rows="5"
-                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:14px; font-family:var(--font-main); box-sizing:border-box;"
+                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; font-size:16px; font-family:var(--font-main); box-sizing:border-box;"
                     placeholder="稼働中の挙動や周囲の状況など" oninput="app.saveMemo()"></textarea>
             </div>
 
@@ -1074,6 +1472,211 @@
 
     <button class="btn-memo" onclick="app.openMemo()">📝 稼働前/稼働中メモを更新する</button>
     <button class="btn-sim" onclick="app.openSim()">📊 シミュレーションを起動する</button>
+    <button id="real-data-open-btn" class="btn-real-data">💥 管理人の実戦リアルデータ</button>
+
+    <!-- Real Data Modal -->
+    <div id="real-data-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-close" id="real-data-close-btn">×</div>
+            <h3 style="margin-top: 0; color: var(--accent-secondary); border-bottom: 2px solid var(--accent-secondary); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;">
+                <span>💥 管理人の実戦リアルデータ</span>
+                <span style="font-size: 12px; font-weight: normal; color: var(--text-sub); font-family: var(--font-main); letter-spacing: 0;">最終更新日: データ準備中</span>
+            </h3>
+
+            <h4 style="margin-top: 20px; margin-bottom: 5px; color: var(--text-main); font-weight: bold;">■ 世に出てないスペック値</h4>
+            <p style="margin-top: 5px; margin-bottom: 15px; font-size: 13px; color: var(--text-sub); line-height: 1.6; white-space: normal; text-align: left; background: rgba(34, 112, 147, 0.05); padding: 8px 12px; border-radius: 4px; border: 1px solid rgba(34, 112, 147, 0.12);">
+                台のクセや個体差に左右されにくい未公表スペックや、気になる詳細確率を管理人の実戦データから独自に算出・公開する予定です。
+            </p>
+            <div class="specs-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="app.toggleAccordion(this)">
+                        <span class="header-title">SPルート選択時当選率</span>
+                        <span class="header-value val-sp">データ準備中 <span class="accordion-arrow">▼</span></span>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="details-table">
+                            <tbody>
+                                <tr>
+                                    <th>SPルート選択個数</th>
+                                    <td>【データ準備中】</td>
+                                </tr>
+                                <tr>
+                                    <th>SPルート大当り個数</th>
+                                    <td>【データ準備中】</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="app.toggleAccordion(this)">
+                        <span class="header-title">トンズラープレートHIT時直撃V入賞率</span>
+                        <span class="header-value val-nm">データ準備中 <span class="accordion-arrow">▼</span></span>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="details-table">
+                            <tbody>
+                                <tr>
+                                    <th>トンズラープレートHIT個数</th>
+                                    <td>【データ準備中】</td>
+                                </tr>
+                                <tr>
+                                    <th>直撃V入賞個数</th>
+                                    <td>【データ準備中】</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="app.toggleAccordion(this)">
+                        <span class="header-title">リプレイ入賞時当選率</span>
+                        <span class="header-value val-hr">データ準備中 <span class="accordion-arrow">▼</span></span>
+                    </button>
+                    <div class="accordion-content">
+                        <table class="details-table">
+                            <tbody>
+                                <tr>
+                                    <th>リプレイ入賞個数</th>
+                                    <td>【データ準備中】</td>
+                                </tr>
+                                <tr>
+                                    <th>リプレイ大当り個数</th>
+                                    <td>【データ準備中】</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <h4 style="margin-top: 20px; margin-bottom: 5px; color: var(--text-main); font-weight: bold;">■ 優秀台実戦データ</h4>
+            <p style="margin-top: 5px; margin-bottom: 15px; font-size: 13px; color: var(--text-sub); line-height: 1.6; white-space: normal; text-align: left; background: rgba(34, 112, 147, 0.05); padding: 8px 12px; border-radius: 4px; border: 1px solid rgba(34, 112, 147, 0.12);">
+                管理人が実際に稼働した期待値プラスの優秀台データを掲載する予定です。実データは後から追加します。
+            </p>
+            <div id="real-data-tooltip-area" style="display: none; background: rgba(34, 112, 147, 0.05); color: #227093; border: 1px solid rgba(34, 112, 147, 0.3); padding: 12px 15px; border-radius: 4px; margin-bottom: 15px; font-size: 13px; text-align: left; line-height: 1.5;"></div>
+            <div class="real-data-container">
+                <table class="data-table" style="margin-top: 0; border: none; white-space: nowrap; text-align: center; width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: rgba(0, 0, 0, 0.03);">
+                            <th style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">日付</th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                回転単価
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'tanka', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'tanka', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">1回転あたりの期待値（円）。期待収支を通常回転数で割った数値。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                回転率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'kaiten', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'kaiten', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">千円あたりの通常回転数。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                1R出玉
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'out', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'out', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">大当り1Rあたりの獲得出玉数。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                大当り確率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'prob', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'prob', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">実戦値から算出した推定の大当り確率。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                役モノ確率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'yaku', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'yaku', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">役モノのV入賞率（大当り確率/拾い率）。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                拾い率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'pick', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'pick', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">通常回転に対してハネに拾われた玉の割合。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                SP選択率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'sp', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'sp', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">拾われた玉がSPルートに進む割合。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                トンズラーHIT率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'tonzura', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'tonzura', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">SP以外のルートでトンズラープレートにHITした割合。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                必中HIT率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'sure', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'sure', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">トンズラープレートHITに対する必中HITの割合。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                SP当選率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'sp-win', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'sp-win', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">SPルート選択時の大当り確率。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                直撃V入賞率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'direct-v', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'direct-v', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">トンズラープレートHIT時の直撃V入賞率。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                リプレイ入賞率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'replay-in', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'replay-in', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">トンズラープレートHIT時のリプレイ入賞率。</span>
+                            </th>
+                            <th class="tooltip-header" style="text-align: center; border: 1px solid var(--border-color); padding: 10px; color: var(--text-main); font-weight: 700;">
+                                リプレイ当選率
+                                <span class="sort-arrows">
+                                    <span class="sort-asc" onclick="app.sortRealData(event, 'replay-win', 'asc')">▲</span>
+                                    <span class="sort-desc" onclick="app.sortRealData(event, 'replay-win', 'desc')">▼</span>
+                                </span>
+                                <span class="tooltip-text">リプレイ入賞時の大当り確率。</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="14" style="border: 1px solid var(--border-color); padding: 16px; color: var(--text-sub); text-align: center;">【データ準備中】実戦データを受領後、ここに掲載します。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 
     <script>
         const app = {
@@ -1701,8 +2304,8 @@
 
                 document.getElementById('res-border').innerHTML = `
                     <div style="display: flex; justify-content: center; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
-                        <div class="box-info">持ち玉<br><span style="font-family:var(--font-eng);">${borderHold.toFixed(1)}<span style="font-size:12px; font-weight:normal; font-family:var(--font-main);"> 回転</span></span></div>
                         <div class="box-info">現金<br><span style="font-family:var(--font-eng);">${borderCash.toFixed(1)}<span style="font-size:12px; font-weight:normal; font-family:var(--font-main);"> 回転</span></span></div>
+                        <div class="box-info">持ち玉<br><span style="font-family:var(--font-eng);">${borderHold.toFixed(1)}<span style="font-size:12px; font-weight:normal; font-family:var(--font-main);"> 回転</span></span></div>
                     </div>
                 `;
 
@@ -2106,6 +2709,7 @@
                     memoBefore: document.getElementById('memo-before').value,
                     memoDuring: document.getElementById('memo-during').value,
                     resetDaiban: document.getElementById('reset-daiban') ? document.getElementById('reset-daiban').value : "",
+                    resetStoreName: document.getElementById('reset-store-name') ? document.getElementById('reset-store-name').value : "",
                     resetMemo: document.getElementById('reset-memo') ? document.getElementById('reset-memo').value : ""
                 };
                 localStorage.setItem('pachitaku_odatebuta2_data', JSON.stringify(saveObj));
@@ -2162,6 +2766,7 @@
                     if (saved.memoBefore !== undefined) document.getElementById('memo-before').value = saved.memoBefore;
                     if (saved.memoDuring !== undefined) document.getElementById('memo-during').value = saved.memoDuring;
                     if (document.getElementById('reset-daiban')) document.getElementById('reset-daiban').value = saved.resetDaiban || "";
+                    if (document.getElementById('reset-store-name')) document.getElementById('reset-store-name').value = saved.resetStoreName || "";
                     if (document.getElementById('reset-memo')) document.getElementById('reset-memo').value = saved.resetMemo || "";
                 }
                 this.updateLogHistoryView();
@@ -2174,6 +2779,7 @@
                 const daibanText = daiban || "";
                 let masterDataText = "========================================\n" +
                     ` おだてブタ2 台番: ${daibanText}\n` +
+                    ` 店舗名: ${document.getElementById('reset-store-name').value || ""}\n` +
                     "========================================\n\n";
 
                 masterDataText += "【稼働前メモ】\n";
@@ -2344,6 +2950,7 @@
                 document.getElementById('memo-before').value = "";
                 document.getElementById('memo-during').value = "";
                 document.getElementById('reset-daiban').value = "";
+                document.getElementById('reset-store-name').value = "";
                 document.getElementById('reset-memo').value = "";
 
                 this.saveDataAndHistory();
@@ -2447,10 +3054,176 @@
                 document.getElementById('sim-res-prob').innerHTML = `
                     役モノ: <span style="font-weight:bold;">1/${estYakuProbDenom.toFixed(1)}</span> / 大当り: <span style="font-weight:bold;">1/${estProbDenom.toFixed(1)}</span>
                 `;
+            },
+
+            sortRealData(evt, key, direction) {
+                try {
+                    if (evt) evt.stopPropagation();
+
+                    const tbody = document.querySelector('#real-data-modal .real-data-container tbody');
+                    if (!tbody) return;
+
+                    const rows = Array.from(tbody.querySelectorAll('tr'));
+
+                    rows.sort((a, b) => {
+                        let valA = a.getAttribute(`data-${key}`);
+                        let valB = b.getAttribute(`data-${key}`);
+
+                        const isBlankA = valA === "" || valA === null || valA === undefined;
+                        const isBlankB = valB === "" || valB === null || valB === undefined;
+
+                        if (isBlankA && isBlankB) return 0;
+                        if (isBlankA) return 1;
+                        if (isBlankB) return -1;
+
+                        if (key === 'date') {
+                            if (valA < valB) return direction === 'asc' ? -1 : 1;
+                            if (valA > valB) return direction === 'asc' ? 1 : -1;
+                            return 0;
+                        }
+
+                        let numA = parseFloat(valA);
+                        let numB = parseFloat(valB);
+
+                        if (isNaN(numA)) numA = valA;
+                        if (isNaN(numB)) numB = valB;
+
+                        if (numA < numB) return direction === 'asc' ? -1 : 1;
+                        if (numA > numB) return direction === 'asc' ? 1 : -1;
+                        return 0;
+                    });
+
+                    rows.forEach(row => tbody.appendChild(row));
+
+                    document.querySelectorAll('.sort-asc, .sort-desc').forEach(el => {
+                        el.style.color = '#ccc';
+                    });
+
+                    if (evt && evt.target) {
+                        const activeArrow = evt.target;
+                        const targetSpan = activeArrow.closest('.sort-asc, .sort-desc') || activeArrow;
+                        if (targetSpan && targetSpan.style) {
+                            targetSpan.style.color = '#227093';
+                        }
+                    }
+                } catch (err) {
+                    console.error("sortRealData error:", err);
+                }
+            },
+
+            toggleAccordion(headerEl) {
+                try {
+                    const item = headerEl.parentElement;
+                    const content = item.querySelector('.accordion-content');
+                    const isOpen = item.classList.contains('open');
+
+                    document.querySelectorAll('.accordion-item').forEach(el => {
+                        el.classList.remove('open');
+                        const c = el.querySelector('.accordion-content');
+                        if (c) c.style.maxHeight = null;
+                    });
+
+                    if (!isOpen && content) {
+                        item.classList.add('open');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                } catch (err) {
+                    console.error("toggleAccordion error:", err);
+                }
+            },
+
+            toggleMainLead() {
+                try {
+                    const accordion = document.querySelector('.main-lead-accordion');
+                    if (!accordion) return;
+                    const content = accordion.querySelector('.main-lead-content');
+                    const arrow = accordion.querySelector('.main-lead-arrow');
+                    const isOpen = accordion.classList.contains('open');
+
+                    if (isOpen) {
+                        accordion.classList.remove('open');
+                        if (content) content.style.maxHeight = null;
+                        if (arrow) arrow.innerText = "▼ 開く";
+                    } else {
+                        accordion.classList.add('open');
+                        if (content) content.style.maxHeight = content.scrollHeight + "px";
+                        if (arrow) arrow.innerText = "▲ 閉じる";
+                    }
+                } catch (err) {
+                    console.error("toggleMainLead error:", err);
+                }
             }
         };
 
         app.init();
+
+        // 実戦リアルデータモーダル制御
+        document.addEventListener('DOMContentLoaded', () => {
+            const openBtn = document.getElementById('real-data-open-btn');
+            const closeBtn = document.getElementById('real-data-close-btn');
+            const modal = document.getElementById('real-data-modal');
+
+            if (openBtn && closeBtn && modal) {
+                const resetRealDataModal = () => {
+                    try {
+                        const container = document.querySelector('#real-data-modal .real-data-container');
+                        if (container) {
+                            container.scrollTop = 0;
+                            container.scrollLeft = 0;
+                        }
+
+                        document.querySelectorAll('.accordion-item').forEach(el => {
+                            el.classList.remove('open');
+                            const c = el.querySelector('.accordion-content');
+                            if (c) c.style.maxHeight = null;
+                        });
+
+                        const tooltipArea = document.getElementById('real-data-tooltip-area');
+                        if (tooltipArea) tooltipArea.style.display = 'none';
+
+                        document.querySelectorAll('.sort-asc, .sort-desc').forEach(el => {
+                            el.style.color = '#ccc';
+                        });
+                    } catch (err) {
+                        console.error("resetRealDataModal error:", err);
+                    }
+                };
+
+                openBtn.addEventListener('click', () => {
+                    resetRealDataModal();
+                    modal.classList.add('active');
+                });
+                closeBtn.addEventListener('click', () => {
+                    resetRealDataModal();
+                    modal.classList.remove('active');
+                });
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        resetRealDataModal();
+                        modal.classList.remove('active');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.tooltip-header').forEach(header => {
+                header.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const tooltipText = header.querySelector('.tooltip-text').innerText;
+                    const tooltipArea = document.getElementById('real-data-tooltip-area');
+                    if (tooltipArea) {
+                        tooltipArea.style.display = 'block';
+                        tooltipArea.innerHTML = `<strong>【${header.firstChild.textContent.trim()}】</strong><br>${tooltipText}`;
+                    }
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                const tooltipArea = document.getElementById('real-data-tooltip-area');
+                if (tooltipArea && !e.target.closest('.tooltip-header') && !e.target.closest('#real-data-tooltip-area')) {
+                    tooltipArea.style.display = 'none';
+                }
+            });
+        });
     </script>
 </body>
 
