@@ -3109,6 +3109,33 @@
                 masterDataText += `SPルート回転体当選率: ${safeDivProb(v.sp_select, v.sp_v_in)}\n`;
                 masterDataText += `ノーマルルート回転体当選率: ${safeDivProb(v.st_rot_in + v.ch_rot_in, v.nm_total_v)}\n\n`;
 
+                const numberOrNull = value => {
+                    if (value == null || String(value).trim() === "") return null;
+                    const number = Number(value);
+                    return Number.isFinite(number) ? number : null;
+                };
+                const quantity = (value, unit) => value === null ? "未確定" : value + unit;
+                const liveValue = id => numberOrNull(document.getElementById(id).value);
+                const currentHold = liveValue('log-hold');
+                const currentRemain = liveValue('log-remain');
+                masterDataText += "【大当り履歴】\n";
+                if (!this.logHistory.length) masterDataText += "大当り履歴はありません。\n";
+                this.logHistory.forEach((hit, index) => {
+                    const nextHold = index + 1 < this.logHistory.length
+                        ? numberOrNull(this.logHistory[index + 1].inputs?.hold)
+                        : currentHold;
+                    const remain = numberOrNull(hit.inputs?.remain);
+                    const gained = nextHold === null || remain === null ? null : nextHold - remain;
+                    masterDataText += `No.${index + 1} / 当選契機: ${hit.trigger || "未記録"} / R数: ${hit.round || "未記録"} / 使用${quantity(numberOrNull(hit.usedBalls), "玉")} / 獲得${quantity(gained, "玉")} / 投資${quantity(numberOrNull(hit.inputs?.invest), "円")}\n`;
+                });
+
+                const loanBalls = parseFloat(document.getElementById('set-kasi').value) || 250;
+                const endingUsed = currentHold === null || currentRemain === null ? null
+                    : currentHold - currentRemain + (liveValue('log-replay') ?? 0)
+                        + (liveValue('log-invest') ?? 0) / 1000 * loanBalls;
+                const endingLabel = this.logHistory.length ? "最終大当り後の使用玉数" : "開始から終了までの使用玉数";
+                masterDataText += `\n【終了時点】\n${endingLabel}: ${quantity(endingUsed, "玉")}\n\n`;
+
                 masterDataText += "【区間履歴】\n";
                 if (this.history && this.history.length > 0) {
                     let prevV = null;

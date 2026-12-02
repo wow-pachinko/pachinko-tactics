@@ -2797,6 +2797,32 @@
                 masterDataText += `ファール率: ${this.formatF(m.foulRatio, 'mergedPct')}\n`;
                 masterDataText += `SPルート当選率: ${this.formatF(m.spWinRate, 'prob')}\n\n`;
 
+                const readNumber = value => {
+                    const number = parseFloat(value);
+                    return Number.isFinite(number) ? number : null;
+                };
+                const balls = value => value === null ? "未確定" : `${value}玉`;
+                const currentHold = readNumber(document.getElementById('log-hold').value);
+                masterDataText += "【大当り履歴】\n";
+                if (!this.logHistory.length) masterDataText += "大当り履歴はありません。\n";
+                this.logHistory.forEach((hit, index) => {
+                    const nextHold = index + 1 < this.logHistory.length
+                        ? readNumber(this.logHistory[index + 1].inputs?.hold) : currentHold;
+                    const remain = readNumber(hit.inputs?.remain);
+                    const gained = nextHold !== null && remain !== null ? nextHold - remain : null;
+                    const invest = readNumber(hit.inputs?.invest);
+                    masterDataText += `No.${index + 1} / 当選契機: ${hit.trigger || "未記録"} / R数: ${hit.round || "未記録"} / 使用${balls(readNumber(hit.usedBalls))} / 獲得${balls(gained)} / 投資${invest === null ? "未確定" : invest + "円"}\n`;
+                });
+
+                const finalRemain = readNumber(document.getElementById('log-remain').value);
+                const replay = readNumber(document.getElementById('log-replay').value) ?? 0;
+                const invest = readNumber(document.getElementById('log-invest').value) ?? 0;
+                const loanBalls = parseFloat(document.getElementById('set-kasi').value) || 250;
+                const finalUsed = currentHold !== null && finalRemain !== null
+                    ? currentHold - finalRemain + replay + (invest / 1000) * loanBalls : null;
+                const finalLabel = this.logHistory.length ? "最終大当り後の使用玉数" : "開始から終了までの使用玉数";
+                masterDataText += `\n【終了時点】\n${finalLabel}: ${balls(finalUsed)}\n\n`;
+
                 masterDataText += "【区間履歴】\n";
                 if (this.history && this.history.length > 0) {
                     let prevV = null;

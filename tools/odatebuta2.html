@@ -2860,6 +2860,27 @@
                     masterDataText += "保存された区間データはありません。\n\n";
                 }
 
+                const numberOrNull = value => value == null || String(value).trim() === "" || !Number.isFinite(Number(value)) ? null : Number(value);
+                const formatAmount = (value, unit) => value === null ? "未確定" : value + unit;
+                const endHold = numberOrNull(document.getElementById('log-hold').value);
+                const endRemain = numberOrNull(document.getElementById('log-remain').value);
+                masterDataText += "【大当り履歴】\n";
+                if (!this.logHistory.length) masterDataText += "大当り履歴はありません。\n";
+                this.logHistory.forEach((hit, index) => {
+                    const nextHold = index + 1 < this.logHistory.length
+                        ? numberOrNull(this.logHistory[index + 1].inputs?.hold) : endHold;
+                    const remain = numberOrNull(hit.inputs?.remain);
+                    const gained = nextHold === null || remain === null ? null : nextHold - remain;
+                    masterDataText += `No.${index + 1} / 当選契機: ${hit.trigger || "未記録"} / R数: ${hit.round || "未記録"} / 使用${formatAmount(numberOrNull(hit.usedBalls), "玉")} / 獲得${formatAmount(gained, "玉")} / 投資${formatAmount(numberOrNull(hit.inputs?.invest), "円")}\n`;
+                });
+                const endReplay = Number(document.getElementById('log-replay').value) || 0;
+                const endInvest = Number(document.getElementById('log-invest').value) || 0;
+                const loanBalls = Number(document.getElementById('set-kasi').value) || 250;
+                const endUsed = endHold === null || endRemain === null ? null
+                    : endHold - endRemain + endReplay + endInvest / 1000 * loanBalls;
+                const endLabel = this.logHistory.length ? "最終大当り後の使用玉数" : "開始から終了までの使用玉数";
+                masterDataText += `\n【終了時点】\n${endLabel}: ${formatAmount(endUsed, "玉")}\n`;
+
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     try {
                         await navigator.clipboard.writeText(masterDataText);
